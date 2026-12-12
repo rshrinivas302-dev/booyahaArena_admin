@@ -1220,5 +1220,46 @@
     document.getElementById("mDate").value = new Date().toISOString().slice(0, 10);
     onQuickAdminChange();
   </script>
+<script>
+  // Auto-Save & Auto-Restore Session (Refresh par logout nahi hoga)
+  (function() {
+    const STORAGE_KEY = window.location.href.toLowerCase().includes('admin') 
+      ? 'ba_admin_persistent_session' 
+      : 'ba_player_persistent_session';
+
+    // 1. Page load hote hi purana login check karein
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedData = localStorage.getItem(STORAGE_KEY);
+      if (savedData) {
+        try {
+          const session = JSON.parse(savedData);
+          // Agar aapke code mein currentUser / currentAdmin variable hai to restore karein
+          if (typeof currentAdmin !== 'undefined') currentAdmin = session;
+          if (typeof currentUser !== 'undefined') currentUser = session;
+          
+          // Login screen chhupayein aur main dashboard dikhayein
+          const loginScreen = document.getElementById('loginScreen') || document.getElementById('authScreen') || document.querySelector('.login-container');
+          const mainApp = document.getElementById('adminDashboard') || document.getElementById('mainApp') || document.getElementById('appContent');
+          if (loginScreen) loginScreen.style.display = 'none';
+          if (mainApp) mainApp.style.display = 'block';
+          
+          // Agar koi init/load function hai to chala dein
+          if (typeof loadDashboard === 'function') loadDashboard();
+          if (typeof initApp === 'function') initApp();
+        } catch (e) {
+          localStorage.removeItem(STORAGE_KEY);
+        }
+      }
+    });
+
+    // 2. Jab user khud Logout dabaye tabhi session delete karein
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('button, a');
+      if (btn && btn.textContent.toLowerCase().includes('logout')) {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+    });
+  })();
+</script/>
 </body>
 </html>
