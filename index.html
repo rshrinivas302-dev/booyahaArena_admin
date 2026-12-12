@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOOYAHARENA — Multi-Role Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #05060c;
+      --surface: rgba(15, 18, 34, 0.94);
+      --surface-2: rgba(23, 27, 50, 0.96);
+      --gold: #facc15;
+      --amber: #f59e0b;
+      --cyan: #38bdf8;
+      --purple: #a855f7;
+      --green: #10b981;
+      --rose: #fb7185;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, sans-serif; }
+    body {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(250, 204, 21, 0.14), transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(168, 85, 247, 0.14), transparent 45%),
+        var(--bg);
+      color: #f8fafc;
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    .ff-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .between { justify-content: space-between; }
+    .center-v { align-items: center; }
+    .gap-6 { gap: 6px; }
+    .gap-8 { gap: 8px; }
+    .gap-10 { gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+    /* TOP BAR */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(6, 8, 16, 0.96);
+      border-bottom: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 10px 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .brand { font-size: 16px; color: var(--gold); }
+    .brand span { color: var(--cyan); }
+
+    .chip-btn {
+      background: var(--surface-2); border: 1px solid var(--border); color: #f8fafc;
+      border-radius: 999px; padding: 6px 11px; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .chip-gold { border-color: var(--gold); color: var(--gold); }
+    .notif-btn {
+      position: relative; background: #161a32; border: 1px solid var(--purple);
+      color: var(--gold); border-radius: 999px; padding: 6px 12px; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .notif-badge {
+      position: absolute; top: -5px; right: -4px; background: #ef4444; color: #fff;
+      font-size: 10px; font-weight: 900; padding: 1px 5px; border-radius: 999px;
+    }
+
+    .wrap { max-width: 780px; margin: 0 auto; padding: 12px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+    .card-gold {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.14), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(250, 204, 21, 0.6);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .field { margin-bottom: 10px; }
+    label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 4px; font-weight: 600; }
+    input, select {
+      width: 100%; background: #070914; border: 1px solid #2b3456; color: #f8fafc;
+      border-radius: 11px; padding: 9px 11px; font-size: 13px;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--cyan); }
+
+    .btn {
+      border: none; border-radius: 11px; padding: 10px 14px;
+      font-weight: 800; font-size: 13px; cursor: pointer; transition: transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-sm { padding: 6px 10px; font-size: 11px; border-radius: 8px; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--amber)); color: #090d16; width: 100%; }
+    .btn-purple { background: linear-gradient(135deg, var(--purple), #6366f1); color: #fff; width: 100%; }
+    .btn-green { background: var(--green); color: #03150e; }
+    .btn-cyan { background: var(--cyan); color: #04101a; }
+    .btn-dark { background: #15192f; color: #e2e8f0; border: 1px solid #2c3558; }
+    .btn-danger { background: #3f0b12; color: #fecdd3; border: 1px solid #881337; }
+
+    .choice-pill {
+      background: #080b18; border: 1px solid #2b3456; color: #e2e8f0;
+      border-radius: 10px; padding: 8px 6px; font-size: 12px; font-weight: 800;
+      cursor: pointer; text-align: center;
+    }
+    .choice-pill.active {
+      background: rgba(250, 204, 21, 0.18); border-color: var(--gold); color: var(--gold);
+    }
+
+    .mode-grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .mode-box {
+      background: #080b17; border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 15px; overflow: hidden; text-align: left;
+    }
+    .mode-thumb {
+      width: 100%; height: 96px; background: linear-gradient(145deg, #131833, #070913);
+      display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #1e293b;
+    }
+    .mode-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    .item-box {
+      background: #080b17; border: 1px solid #1e2642; border-radius: 12px;
+      padding: 10px 12px; margin-top: 8px; font-size: 12px;
+    }
+    .avatar-lg { width: 78px; height: 78px; border-radius: 20px; object-fit: cover; border: 2px solid var(--gold); background: #090d16; }
+
+    .c-gold { color: var(--gold); }
+    .c-cyan { color: var(--cyan); }
+    .c-purple { color: #c084fc; }
+    .c-green { color: #34d399; }
+    .c-rose { color: var(--rose); }
+    .c-muted { color: #94a3b8; font-size: 12px; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 35;
+      background: rgba(7, 9, 18, 0.97);
+      border-top: 1px solid rgba(168, 85, 247, 0.45);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+    }
+    .nav-btn {
+      background: none; border: none; color: #94a3b8; padding: 11px 4px;
+      font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .nav-btn.active { color: var(--gold); border-top: 2px solid var(--gold); }
+
+    #toast {
+      position: fixed; top: 58px; left: 50%; transform: translateX(-50%); z-index: 80;
+      padding: 9px 15px; border-radius: 11px; font-size: 12px; font-weight: 800;
+      background: #0f2922; border: 1px solid var(--green); color: #ecfdf5; max-width: 92%; text-align: center;
+    }
+    #toast.err { background: #3b0b12; border-color: #ef4444; color: #fecaca; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="flex center-v gap-8">
+      <button type="button" id="topBackBtn" class="btn btn-sm btn-dark hidden" onclick="goBackScreen()">Back</button>
+      <div class="brand ff-title">BOOYAH<span>ARENA</span></div>
+    </div>
+    <div id="topSessionBar" class="flex center-v gap-6 hidden">
+      <button type="button" id="topCoinsBtn" class="chip-btn chip-gold hidden" onclick="openTab('finance')">100,000,000 BC</button>
+      <button type="button" class="notif-btn" onclick="openTab('notifications')">
+        Alerts <span id="notifBadge" class="notif-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="toast" class="hidden"></div>
+
+  <!-- 2-STEP LOGIN (STEP 1: EMAIL & OTP -> STEP 2: USERNAME & PASSWORD) -->
+  <section id="authSection" class="wrap">
+    <div id="loginStep1" class="card">
+      <div class="c-cyan" style="font-size:11px;font-weight:900;margin-bottom:4px;">STEP 1 OF 2 • EMAIL & OTP</div>
+      <h2 class="c-gold ff-title" style="font-size:20px;margin-bottom:6px;">Admin Login</h2>
+      <div class="c-muted" style="margin-bottom:10px;">
+        Registered admin email select ya type karein, OTP verify karein, uske baad Username & Password aayega.
+      </div>
+
+      <div class="field">
+        <label>Quick Admin Select</label>
+        <select id="quickAdminSelect" onchange="onQuickAdminChange()">
+          <option value="ADMIN_1">Admin 1 — Shrinivas Rathod (Payment / Deposit & Withdrawal)</option>
+          <option value="ADMIN_2">Admin 2 — Pramod Rathod (Headshot Mode)</option>
+          <option value="ADMIN_3">Admin 3 — Shrikant Rathod (Survival Mode)</option>
+          <option value="ADMIN_4">Admin 4 — Prashant Rathod (CS Mode)</option>
+          <option value="ADMIN_5">Admin 5 — Lakhan Jadhav (BR Mode)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Admin Email</label>
+        <div class="flex gap-8">
+          <input id="authEmail" type="email" value="rshrinivas302@gmail.com" oninput="matchAdminByEmail()" required placeholder="Admin email" />
+          <button type="button" id="sendOtpBtn" class="btn btn-sm btn-cyan" style="min-width:96px;white-space:nowrap;" onclick="sendOtp()">Send OTP</button>
+        </div>
+      </div>
+
+      <form onsubmit="proceedStep2(event)">
+        <div class="field">
+          <label>6-Digit OTP</label>
+          <input id="authOtp" type="text" maxlength="6" required placeholder="Enter OTP" />
+        </div>
+        <button type="submit" class="btn btn-gold">Next: Username & Password</button>
+      </form>
+    </div>
+
+    <div id="loginStep2" class="card hidden">
+      <div class="flex between center-v" style="margin-bottom:8px;">
+        <span class="c-green" style="font-size:11px;font-weight:900;">STEP 2 OF 2 • USERNAME & PASSWORD</span>
+        <button type="button" class="btn btn-sm btn-dark" onclick="backStep1()">Change Email</button>
+      </div>
+      <div class="item-box" style="border-color:var(--gold);margin-bottom:10px;">
+        <strong id="step2AdminName" class="c-gold" style="font-size:15px;">-</strong>
+        <div class="c-muted" id="step2AdminMeta">-</div>
+      </div>
+      <form onsubmit="finishLogin(event)">
+        <div class="field">
+          <label>Username</label>
+          <input id="authUsername" type="text" required placeholder="Admin username" />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input id="authPassword" type="password" required placeholder="Admin password" />
+        </div>
+        <button type="submit" class="btn btn-purple">Login to Admin Panel</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- MAIN PANEL -->
+  <main id="mainApp" class="wrap hidden">
+
+    <!-- TAB 1: HOME -->
+    <section id="tabHome">
+      <div class="card-gold">
+        <div class="flex between center-v gap-8">
+          <div>
+            <div class="c-muted" id="homeRoleSubtitle">ADMIN ROLE</div>
+            <h1 id="homeFfAdminName" class="ff-title c-gold" style="font-size:24px;line-height:1.15;">ADMIN NAME</h1>
+          </div>
+          <button type="button" class="btn btn-sm btn-dark" onclick="syncBackend(true)">Sync Sheet</button>
+        </div>
+      </div>
+
+      <!-- ADMIN 1 HOME -->
+      <div id="homeAdmin1" class="hidden">
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="card" style="margin-bottom:0;">
+            <div class="c-muted">Reserve Wallet</div>
+            <div id="a1WalletDisplay" class="c-green" style="font-size:17px;font-weight:900;">100,000,000 BC</div>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="c-muted">History Retention</div>
+            <div class="c-cyan" style="font-size:15px;font-weight:900;">30 Days Auto-Clean</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:12px;">
+          <button type="button" class="btn btn-green" onclick="openFinancePage('deposit')">Deposit Page (UTR)</button>
+          <button type="button" class="btn btn-cyan" onclick="openFinancePage('withdrawal')">Withdrawal Page</button>
+        </div>
+
+        <div class="card">
+          <h3 class="c-gold" style="font-size:15px;margin-bottom:8px;">Modes & Schedule Admins</h3>
+          <div id="a1ModesShowcase" class="mode-grid-4"></div>
+        </div>
+
+        <div class="card">
+          <div class="flex between center-v" style="margin-bottom:6px;flex-wrap:wrap;gap:6px;">
+            <h3 class="c-cyan" style="font-size:15px;">4 Admins Matches</h3>
+            <div class="flex gap-6">
+              <button type="button" id="a1Filter_ALL" class="choice-pill active" onclick="setA1MatchFilter('ALL')">All</button>
+              <button type="button" id="a1Filter_ACTIVE" class="choice-pill" onclick="setA1MatchFilter('ACTIVE')">Active</button>
+              <button type="button" id="a1Filter_UPCOMING" class="choice-pill" onclick="setA1MatchFilter('UPCOMING')">Upcoming</button>
+              <button type="button" id="a1Filter_OUTGOING" class="choice-pill" onclick="setA1MatchFilter('OUTGOING')">Outgoing</button>
+            </div>
+          </div>
+          <div class="c-muted" style="margin-bottom:6px;">Outgoing match khatam hone ke 15 min baad auto-delete ho jaati hai.</div>
+          <div id="a1AllAdminsMatchesList"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN 2, 3, 4, 5 HOME -->
+      <div id="homeModeAdmin" class="hidden">
+        <div class="card">
+          <div class="flex between center-v" style="margin-bottom:8px;">
+            <h3 class="c-gold" style="font-size:15px;">Aaj Ki Banayi Matches</h3>
+            <span id="modeUpcomingCountBadge" class="chip-btn chip-gold">Upcoming: 0</span>
+          </div>
+          <div class="grid-3">
+            <div class="item-box" style="margin-top:0;text-align:center;">
+              <div class="c-muted">Solo</div>
+              <div id="cntTodaySolo" class="c-cyan" style="font-size:18px;font-weight:900;">0</div>
+            </div>
+            <div class="item-box" style="margin-top:0;text-align:center;">
+              <div class="c-muted">Duo</div>
+              <div id="cntTodayDuo" class="c-purple" style="font-size:18px;font-weight:900;">0</div>
+            </div>
+            <div class="item-box" style="margin-top:0;text-align:center;">
+              <div class="c-muted">Squad</div>
+              <div id="cntTodaySquad" class="c-green" style="font-size:18px;font-weight:900;">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:12px;">
+          <button type="button" id="modeListBtn_UPCOMING" class="choice-pill active" onclick="setModeListFilter('UPCOMING')">Upcoming Matches</button>
+          <button type="button" id="modeListBtn_ACTIVE" class="choice-pill" onclick="setModeListFilter('ACTIVE')">Active Matches</button>
+        </div>
+
+        <div class="card">
+          <div class="flex between center-v">
+            <h3 id="modeMatchesHeading" class="c-cyan" style="font-size:15px;">Upcoming Matches</h3>
+            <button type="button" class="btn btn-sm btn-gold" onclick="openTab('create')">+ Create Match</button>
+          </div>
+          <div class="c-muted" style="margin-top:2px;">Match khatam hone ke 15 minute baad apne aap delete ho jayegi.</div>
+          <div id="modeAdminMatchesList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CREATE MATCH -->
+    <section id="tabCreate" class="hidden">
+      <div class="card">
+        <h2 id="createFormTitle" class="c-gold ff-title" style="font-size:18px;margin-bottom:10px;">Create Match</h2>
+
+        <form onsubmit="publishMatch(event)">
+          <div class="field">
+            <label>1. Format Chunein (Solo / Duo / Squad)</label>
+            <div class="grid-3">
+              <button type="button" id="fmtBtn_Solo" class="choice-pill active" onclick="selectMatchFormat('Solo')">Solo (1v1)</button>
+              <button type="button" id="fmtBtn_Duo" class="choice-pill" onclick="selectMatchFormat('Duo')">Duo (2v2)</button>
+              <button type="button" id="fmtBtn_Squad" class="choice-pill" onclick="selectMatchFormat('Squad')">Squad (4v4)</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>2. Map Selection</label>
+            <select id="mMap">
+              <option value="Bermuda">Bermuda</option>
+              <option value="Purgatory">Purgatory</option>
+              <option value="Kalahari">Kalahari</option>
+              <option value="Alpine">Alpine</option>
+              <option value="Nexterra">Nexterra</option>
+            </select>
+          </div>
+
+          <div class="grid-2 field">
+            <div>
+              <label>3. Match Date</label>
+              <input id="mDate" type="date" required />
+            </div>
+            <div>
+              <label>Match Time</label>
+              <input id="mTime" type="time" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>4. Entry Fee (Coins)</label>
+            <select id="mFee" onchange="recalcPrizeRules()">
+              <option value="10">10 Coins</option>
+              <option value="15">15 Coins</option>
+              <option value="20" selected>20 Coins</option>
+              <option value="25">25 Coins</option>
+              <option value="30">30 Coins</option>
+              <option value="40">40 Coins</option>
+              <option value="50">50 Coins</option>
+              <option value="60">60 Coins</option>
+              <option value="70">70 Coins</option>
+              <option value="80">80 Coins</option>
+              <option value="90">90 Coins</option>
+              <option value="100">100 Coins</option>
+            </select>
+          </div>
+
+          <div id="prizeRulePreview" class="card-gold" style="padding:11px;margin-bottom:10px;font-size:12px;"></div>
+
+          <div class="grid-2 field">
+            <div>
+              <label>Room ID (Optional / Later)</label>
+              <input id="mRoomId" type="text" placeholder="Room ID" />
+            </div>
+            <div>
+              <label>Room Password (Optional / Later)</label>
+              <input id="mRoomPass" type="text" placeholder="Room Password" />
+            </div>
+          </div>
+
+          <button type="submit" id="publishBtn" class="btn btn-gold">Publish Match</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 3: FINANCE -->
+    <section id="tabFinance" class="hidden">
+      <div class="grid-2" style="margin-bottom:12px;">
+        <button type="button" id="subFinDepBtn" class="choice-pill active" onclick="openFinancePage('deposit')">Deposit Page (UTR)</button>
+        <button type="button" id="subFinWdBtn" class="choice-pill" onclick="openFinancePage('withdrawal')">Withdrawal Page</button>
+      </div>
+
+      <!-- DEPOSIT SUB-PAGE -->
+      <div id="financeDepositPage" class="card">
+        <div class="flex between center-v" style="margin-bottom:6px;">
+          <h3 class="c-gold" style="font-size:16px;">Deposit Page — UTR Verify & Credit</h3>
+          <button type="button" class="btn btn-sm btn-dark" onclick="syncBackend(true)">Sync</button>
+        </div>
+        <div class="c-muted" style="margin-bottom:10px;">
+          User ka UTR number confirm box mein daal kar check karein aur Approve/Reject karein. Approve par coins reserve wallet se cut kar user ke account mein credit honge.
+        </div>
+
+        <div class="field">
+          <label>Confirm UTR Number (Tournament App se aya UTR)</label>
+          <div class="flex gap-8">
+            <input id="confirmUtrInput" type="text" placeholder="UTR number paste/likhein" />
+            <button type="button" class="btn btn-sm btn-cyan" style="white-space:nowrap;" onclick="verifyUtrMatch()">Confirm UTR</button>
+          </div>
+          <div id="utrMatchResult" class="c-muted" style="margin-top:5px;"></div>
+        </div>
+
+        <div id="depositsQueueBox"></div>
+      </div>
+
+      <!-- WITHDRAWAL SUB-PAGE -->
+      <div id="financeWithdrawalPage" class="card hidden">
+        <div class="flex between center-v" style="margin-bottom:6px;">
+          <h3 class="c-cyan" style="font-size:16px;">Withdrawal Page</h3>
+          <button type="button" class="btn btn-sm btn-dark" onclick="syncBackend(true)">Sync</button>
+        </div>
+        <div class="c-muted" style="margin-bottom:8px;">User withdrawal requests (Name + Username + UPI) dekhein aur process karein.</div>
+        <div id="withdrawalsQueueBox"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PROFILE -->
+    <section id="tabProfile" class="hidden">
+      <div class="card">
+        <div class="flex center-v gap-10">
+          <img id="profPicImg" class="avatar-lg" src="" alt="Profile" />
+          <div>
+            <h2 id="profNameHeading" class="c-gold ff-title" style="font-size:20px;">Admin</h2>
+            <div class="c-muted" id="profEmailText">-</div>
+            <div class="c-muted" id="profMobileText">-</div>
+            <div class="c-muted" id="profBdayText">-</div>
+            <label class="btn btn-sm btn-cyan" style="display:inline-block;margin-top:6px;cursor:pointer;">
+              Edit Profile Picture
+              <input type="file" accept="image/*" class="hidden" onchange="updateProfilePic(event)" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="c-gold" style="font-size:15px;margin-bottom:8px;">Edit Profile Details</h3>
+        <form onsubmit="saveProfileInfo(event)">
+          <div class="field">
+            <label>Username</label>
+            <input id="editProfName" type="text" required />
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input id="editProfEmail" type="email" required />
+          </div>
+          <div class="grid-2 field">
+            <div>
+              <label>Mobile Number</label>
+              <input id="editProfMobile" type="tel" required />
+            </div>
+            <div>
+              <label>Birthday</label>
+              <input id="editProfBday" type="date" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-gold">Save Profile</button>
+        </form>
+      </div>
+
+      <button type="button" class="btn btn-dark" style="width:100%;" onclick="logoutAdmin()">Logout</button>
+    </section>
+
+    <!-- FULL SCREEN NOTIFICATIONS PAGE -->
+    <section id="tabNotifications" class="hidden">
+      <div class="card">
+        <div class="flex between center-v" style="margin-bottom:8px;">
+          <h2 class="c-gold ff-title" style="font-size:18px;">All Notifications</h2>
+          <button type="button" class="btn btn-sm btn-dark" onclick="clearNotifications()">Clear All</button>
+        </div>
+        <div id="fullNotifsList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav id="bottomNav" class="bottom-nav hidden">
+    <button type="button" id="navBtn_home" class="nav-btn active" onclick="openTab('home')">Home</button>
+    <button type="button" id="navBtn_action" class="nav-btn" onclick="openPrimaryActionTab()">Create</button>
+    <button type="button" id="navBtn_notifications" class="nav-btn" onclick="openTab('notifications')">Alerts</button>
+    <button type="button" id="navBtn_profile" class="nav-btn" onclick="openTab('profile')">Profile</button>
+  </nav>
+
+  <script>
+    // =====================================================================
+    // 1. APNA GOOGLE APPS SCRIPT WEB APP URL YAHAN PASTE KAREIN
+    // =====================================================================
+    const BACKEND_URL = "https://script.google.com/macros/s/AKfycbwJvQyiXTZZ8M-c1viLYxVDzQLpQTPFDGDlUeAjcRoe9laokAPAM3YBpuaL8BdCltiU/exec";
+
+    // =====================================================================
+    // 2. YAHAN SAB ADMINS KE PASSWORDS DALEIN
+    // =====================================================================
+    const ADMIN_PASSWORDS = {
+      ADMIN_1: "760789230161", // Shrinivas Rathod
+      ADMIN_2: "244135489542", // Pramod Rathod
+      ADMIN_3: "541022901686", // Shrikant Rathod
+      ADMIN_4: "339713690617", // Prashant Rathod
+      ADMIN_5: "416754124520"  // Lakhan Jadhav
+    };
+
+    const ADMIN_PROFILES = {
+      ADMIN_1: {
+        slot: "ADMIN_1",
+        name: "Shrinivas Rathod",
+        email: "rshrinivas302@gmail.com",
+        mobile: "8468913003",
+        bday: "03-08-2006",
+        roleTitle: "Payment Admin • Deposit & Withdrawal",
+        ruleType: "FINANCE",
+        modeName: "Payment"
+      },
+      ADMIN_2: {
+        slot: "ADMIN_2",
+        name: "Pramod Rathod",
+        email: "Pramodrathod9036@gmail.com",
+        mobile: "9036190021",
+        bday: "01-01-2005",
+        roleTitle: "Headshot Mode Admin",
+        ruleType: "HEADSHOT_CS",
+        modeName: "Headshot"
+      },
+      ADMIN_3: {
+        slot: "ADMIN_3",
+        name: "Shrikant Rathod",
+        email: "rshrikan388@gmail.com",
+        mobile: "8080893091",
+        bday: "01-01-2008",
+        roleTitle: "Survival Mode Admin",
+        ruleType: "SURVIVAL_POOL",
+        modeName: "Survival"
+      },
+      ADMIN_4: {
+        slot: "ADMIN_4",
+        name: "Prashant Rathod",
+        email: "rathodprashant7972@gmail.com",
+        mobile: "9684015842",
+        bday: "01-01-2009",
+        roleTitle: "CS Mode Admin",
+        ruleType: "HEADSHOT_CS",
+        modeName: "CS"
+      },
+      ADMIN_5: {
+        slot: "ADMIN_5",
+        name: "Lakhan Jadhav",
+        email: "rj628973@gmail.com",
+        mobile: "9535804839",
+        bday: "01-01-2010",
+        roleTitle: "BR Mode Admin",
+        ruleType: "BR_PER_KILL",
+        modeName: "Bermuda"
+      }
+    };
+
+    const MODE_CARDS_FOR_ADMIN1 = [
+      { mode: "Survival", adminName: "Shrikant Rathod", img: "survival.png", label: "SURVIVAL" },
+      { mode: "CS", adminName: "Prashant Rathod", img: "cs.png", label: "CS MOD" },
+      { mode: "Bermuda", adminName: "Lakhan Jadhav", img: "bermuda.png", label: "BR / BERMUDA" },
+      { mode: "Headshot", adminName: "Pramod Rathod", img: "headshot.png", label: "HEADSHOT" }
+    ];
+
+    let pendingLoginAdmin = null;
+    let currentAdmin = null;
+    let selectedFormat = "Solo";
+    let modeListFilter = "UPCOMING";
+    let a1MatchFilter = "ALL";
+    let navHistory = ["home"];
+
+    let reserveWalletCoins = 100000000;
+    let matches = [];
+    let deposits = [];
+    let withdrawals = [];
+    let notifications = JSON.parse(localStorage.getItem("ba_v17_notifs") || "[]");
+
+    async function callApi(payload) {
+      if (!BACKEND_URL || BACKEND_URL.includes("PASTE_YOUR")) {
+        return { status: "error", message: "BACKEND_URL mein apna Web App URL paste karein!" };
+      }
+      try {
+        const res = await fetch(BACKEND_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        return JSON.parse(await res.text());
+      } catch (err) {
+        return { status: "error", message: err.message };
+      }
+    }
+
+    function toast(msg, isErr = false) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = isErr ? "err" : "";
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.className = "hidden"; }, 3000);
+    }
+
+    function defaultAvatar() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" rx="24" fill="#10152b"/><circle cx="60" cy="45" r="21" fill="#facc15"/><path d="M22 106 C26 75, 94 75, 98 106 Z" fill="#a855f7"/></svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function onModeImgError(img, text) {
+      img.parentElement.innerHTML = `<span class="ff-title c-gold" style="font-size:14px;">${text}</span>`;
+    }
+
+    function pushNotif(text) {
+      notifications.unshift({
+        id: "N-" + Date.now(),
+        text,
+        time: new Date().toLocaleTimeString(),
+        createdAt: Date.now()
+      });
+      localStorage.setItem("ba_v17_notifs", JSON.stringify(notifications));
+      renderNotifBadge();
+    }
+
+    async function syncBackend(notify = false) {
+      const res = await callApi({ action: "adminDashboard" });
+      if (res.status === "success") {
+        reserveWalletCoins = Number(res.reserve_wallet ?? 100000000);
+        matches = (res.matches || []).map(m => ({
+          id: m.bmn,
+          bmn: m.bmn,
+          adminSlot: m.admin_slot || "",
+          adminName: m.admin_name || "-",
+          mode: m.mode || "",
+          format: m.format || "",
+          map: m.map || "",
+          date: m.match_date || "",
+          time: m.match_time || "",
+          entryFee: m.entry_fee || 0,
+          roomId: m.room_id || "",
+          roomPass: m.room_pass || "",
+          summary: m.summary || ("Pool: " + (m.prize_pool || 0) + " BC"),
+          createdAt: m.created_at || ""
+        }));
+
+        const allTxs = res.transactions || [];
+        deposits = allTxs.filter(t => String(t.type).toLowerCase() === "deposit").map(t => ({
+          id: t.tx_id,
+          user: t.player_name || t.booyah_id || "Player",
+          username: t.username || "-",
+          utr: t.utr_or_upi || "",
+          amount: Number(t.amount || 0),
+          status: t.status || "Pending"
+        }));
+        withdrawals = allTxs.filter(t => String(t.type).toLowerCase() === "withdraw").map(t => ({
+          id: t.tx_id,
+          user: t.player_name || t.booyah_id || "Player",
+          username: t.username || "-",
+          upi: t.utr_or_upi || "",
+          amount: Number(t.amount || 0),
+          status: t.status || "Pending"
+        }));
+
+        if (currentAdmin) renderCurrentView();
+        if (notify) toast("Google Sheet se live sync ho gaya!");
+      } else if (notify) {
+        toast(res.message || "Sync failed", true);
+      }
+    }
+
+    function getMatchBucket(m) {
+      const now = Date.now();
+      const startMs = (m.date && m.time) ? new Date(m.date + "T" + m.time).getTime() : (now + 600000);
+      const endMs = startMs + 30 * 60 * 1000;
+      if (isNaN(startMs)) return "UPCOMING";
+      if (now >= endMs) return "OUTGOING";
+      if (now >= startMs) return "ACTIVE";
+      return "UPCOMING";
+    }
+
+    // =====================================================================
+    // LOGIN FLOW
+    // =====================================================================
+    function getSavedProfile(slot) {
+      const custom = JSON.parse(localStorage.getItem("ba_v17_prof_" + slot) || "null");
+      return Object.assign({}, ADMIN_PROFILES[slot], custom || {}, {
+        photo: localStorage.getItem("ba_v17_dp_" + slot) || defaultAvatar()
+      });
+    }
+
+    function onQuickAdminChange() {
+      const slot = document.getElementById("quickAdminSelect").value;
+      document.getElementById("authEmail").value = getSavedProfile(slot).email;
+    }
+
+    function matchAdminByEmail() {
+      const typed = document.getElementById("authEmail").value.trim().toLowerCase();
+      for (const slot of Object.keys(ADMIN_PROFILES)) {
+        if (getSavedProfile(slot).email.toLowerCase() === typed) {
+          document.getElementById("quickAdminSelect").value = slot;
+          return;
+        }
+      }
+    }
+
+    async function sendOtp() {
+      const email = document.getElementById("authEmail").value.trim();
+      if (!email.includes("@")) return toast("Sahi email daalein", true);
+      const btn = document.getElementById("sendOtpBtn");
+      let sec = 60;
+      btn.disabled = true;
+      btn.textContent = sec + "s";
+      const t = setInterval(() => {
+        sec--;
+        btn.textContent = sec + "s";
+        if (sec <= 0) { clearInterval(t); btn.disabled = false; btn.textContent = "Send OTP"; }
+      }, 1000);
+
+      const res = await callApi({ action: "sendOtp", email });
+      toast(res.message || "OTP bheja gaya", res.status !== "success");
+    }
+
+    function proceedStep2(e) {
+      e.preventDefault();
+      const email = document.getElementById("authEmail").value.trim().toLowerCase();
+      const otp = document.getElementById("authOtp").value.trim();
+      if (otp.length < 4) return toast("OTP daalein", true);
+
+      let matchedSlot = document.getElementById("quickAdminSelect").value;
+      for (const s of Object.keys(ADMIN_PROFILES)) {
+        if (getSavedProfile(s).email.toLowerCase() === email) {
+          matchedSlot = s;
+          break;
+        }
+      }
+
+      pendingLoginAdmin = getSavedProfile(matchedSlot);
+      document.getElementById("step2AdminName").textContent = `${pendingLoginAdmin.slot} • ${pendingLoginAdmin.name}`;
+      document.getElementById("step2AdminMeta").textContent = `${pendingLoginAdmin.roleTitle} • ${pendingLoginAdmin.email}`;
+      document.getElementById("authUsername").value = pendingLoginAdmin.name;
+      document.getElementById("authPassword").value = "";
+
+      document.getElementById("loginStep1").classList.add("hidden");
+      document.getElementById("loginStep2").classList.remove("hidden");
+    }
+
+    function backStep1() {
+      pendingLoginAdmin = null;
+      document.getElementById("loginStep2").classList.add("hidden");
+      document.getElementById("loginStep1").classList.remove("hidden");
+    }
+
+    async function finishLogin(e) {
+      e.preventDefault();
+      if (!pendingLoginAdmin) return backStep1();
+      const enteredPw = document.getElementById("authPassword").value;
+      const expectedPw = ADMIN_PASSWORDS[pendingLoginAdmin.slot] || "";
+      if (expectedPw && enteredPw !== expectedPw) {
+        return toast("Password galat hai!", true);
+      }
+
+      currentAdmin = Object.assign({}, pendingLoginAdmin, {
+        name: document.getElementById("authUsername").value.trim() || pendingLoginAdmin.name
+      });
+
+      document.getElementById("authSection").classList.add("hidden");
+      document.getElementById("mainApp").classList.remove("hidden");
+      document.getElementById("bottomNav").classList.remove("hidden");
+      document.getElementById("topSessionBar").classList.remove("hidden");
+
+      const isFinance = currentAdmin.ruleType === "FINANCE";
+      document.getElementById("topCoinsBtn").classList.toggle("hidden", !isFinance);
+      document.getElementById("navBtn_action").textContent = isFinance ? "Deposit/WD" : "Create Match";
+
+      recalcPrizeRules();
+      openTab("home");
+      await syncBackend(false);
+      toast(`Welcome ${currentAdmin.name}`);
+    }
+
+    function logoutAdmin() {
+      currentAdmin = null;
+      pendingLoginAdmin = null;
+      document.getElementById("mainApp").classList.add("hidden");
+      document.getElementById("bottomNav").classList.add("hidden");
+      document.getElementById("topSessionBar").classList.add("hidden");
+      document.getElementById("authSection").classList.remove("hidden");
+      backStep1();
+    }
+
+    // =====================================================================
+    // NAVIGATION
+    // =====================================================================
+    function openTab(tabName, pushHist = true) {
+      if (tabName === "create" && currentAdmin?.ruleType === "FINANCE") tabName = "finance";
+      if (pushHist && navHistory[navHistory.length - 1] !== tabName) navHistory.push(tabName);
+      document.getElementById("topBackBtn").classList.toggle("hidden", navHistory.length <= 1);
+
+      ["home", "create", "finance", "profile", "notifications"].forEach(t => {
+        const id = "tab" + t[0].toUpperCase() + t.slice(1);
+        document.getElementById(id).classList.toggle("hidden", t !== tabName);
+      });
+
+      document.getElementById("navBtn_home").classList.toggle("active", tabName === "home");
+      document.getElementById("navBtn_action").classList.toggle("active", tabName === "create" || tabName === "finance");
+      document.getElementById("navBtn_notifications").classList.toggle("active", tabName === "notifications");
+      document.getElementById("navBtn_profile").classList.toggle("active", tabName === "profile");
+
+      renderCurrentView();
+    }
+
+    function openPrimaryActionTab() {
+      if (!currentAdmin) return;
+      openTab(currentAdmin.ruleType === "FINANCE" ? "finance" : "create");
+    }
+
+    function goBackScreen() {
+      if (navHistory.length > 1) {
+        navHistory.pop();
+        openTab(navHistory[navHistory.length - 1], false);
+      }
+    }
+
+    function renderCurrentView() {
+      if (!currentAdmin) return;
+      renderNotifBadge();
+      renderHome();
+      renderFinance();
+      renderProfile();
+      renderNotificationsPage();
+    }
+
+    function renderNotifBadge() {
+      document.getElementById("notifBadge").textContent = String(notifications.length);
+    }
+
+    // =====================================================================
+    // HOME RENDERING
+    // =====================================================================
+    function renderHome() {
+      document.getElementById("homeFfAdminName").textContent = currentAdmin.name;
+      document.getElementById("homeRoleSubtitle").textContent = currentAdmin.roleTitle;
+
+      const isA1 = currentAdmin.ruleType === "FINANCE";
+      document.getElementById("homeAdmin1").classList.toggle("hidden", !isA1);
+      document.getElementById("homeModeAdmin").classList.toggle("hidden", isA1);
+
+      if (isA1) {
+        document.getElementById("topCoinsBtn").textContent = reserveWalletCoins.toLocaleString() + " BC";
+        document.getElementById("a1WalletDisplay").textContent = reserveWalletCoins.toLocaleString() + " BC";
+
+        document.getElementById("a1ModesShowcase").innerHTML = MODE_CARDS_FOR_ADMIN1.map(c => `
+          <div class="mode-box">
+            <div class="mode-thumb">
+              <img src="${c.img}" alt="${c.label}" onerror="onModeImgError(this, '${c.label}')" />
+            </div>
+            <div style="padding:8px;">
+              <div class="c-gold" style="font-weight:900;font-size:12px;">${c.label}</div>
+              <div class="c-muted">Admin: <strong style="color:#f8fafc;">${c.adminName}</strong></div>
+            </div>
+          </div>
+        `).join("");
+
+        const filtered = matches.filter(m => a1MatchFilter === "ALL" || getMatchBucket(m) === a1MatchFilter);
+        document.getElementById("a1AllAdminsMatchesList").innerHTML = filtered.length ? filtered.map(m => {
+          const bkt = getMatchBucket(m);
+          const col = bkt === "ACTIVE" ? "c-green" : bkt === "UPCOMING" ? "c-cyan" : "c-rose";
+          return `<div class="item-box">
+            <div class="flex between center-v">
+              <strong class="c-gold">BMN ${m.bmn} • ${m.mode} (${m.format})</strong>
+              <span class="${col}" style="font-weight:800;">${bkt}</span>
+            </div>
+            <div class="c-muted">Admin: <strong>${m.adminName}</strong> • Fee: ${m.entryFee} • ${m.summary}</div>
+            <div class="c-muted">Date: ${m.date || "-"} ${m.time || ""} • Room: ${m.roomId || "-"} / ${m.roomPass || "-"}</div>
+          </div>`;
+        }).join("") : `<div class="c-muted">Is filter mein abhi koi match nahi hai.</div>`;
+      } else {
+        const myMatches = matches.filter(m =>
+          m.adminSlot === currentAdmin.slot ||
+          String(m.mode).toLowerCase() === String(currentAdmin.modeName).toLowerCase()
+        );
+        const todayStr = new Date().toISOString().slice(0, 10);
+        const todayList = myMatches.filter(m => (m.date || todayStr) === todayStr);
+        const upcomingList = myMatches.filter(m => getMatchBucket(m) === "UPCOMING");
+        const activeList = myMatches.filter(m => getMatchBucket(m) === "ACTIVE");
+
+        document.getElementById("cntTodaySolo").textContent = String(todayList.filter(m => m.format === "Solo").length);
+        document.getElementById("cntTodayDuo").textContent = String(todayList.filter(m => m.format === "Duo").length);
+        document.getElementById("cntTodaySquad").textContent = String(todayList.filter(m => m.format === "Squad").length);
+        document.getElementById("modeUpcomingCountBadge").textContent = `Upcoming: ${upcomingList.length}`;
+
+        const listToShow = modeListFilter === "UPCOMING" ? upcomingList : activeList;
+        document.getElementById("modeMatchesHeading").textContent =
+          modeListFilter === "UPCOMING" ? `Upcoming Matches (${upcomingList.length})` : `Active Matches (${activeList.length})`;
+
+        document.getElementById("modeAdminMatchesList").innerHTML = listToShow.length ? listToShow.map(m => `
+          <div class="item-box">
+            <div class="flex between center-v gap-8">
+              <strong class="c-gold">BMN ${m.bmn} • ${m.mode} (${m.format})</strong>
+              <button type="button" class="btn btn-sm btn-danger" onclick="deleteMatchById('${m.bmn}')">Delete</button>
+            </div>
+            <div class="c-cyan" style="font-weight:700;margin-top:3px;">${m.summary}</div>
+            <div class="c-muted">Date: ${m.date || "-"} • Time: ${m.time || "-"} • Entry: ${m.entryFee} Coins</div>
+            <div class="c-muted">Room ID: ${m.roomId || "-"} • Pass: ${m.roomPass || "-"}</div>
+          </div>
+        `).join("") : `<div class="c-muted">Koi ${modeListFilter.toLowerCase()} match nahi hai.</div>`;
+      }
+    }
+
+    function setA1MatchFilter(f) {
+      a1MatchFilter = f;
+      ["ALL", "ACTIVE", "UPCOMING", "OUTGOING"].forEach(k => {
+        document.getElementById("a1Filter_" + k).classList.toggle("active", k === f);
+      });
+      renderHome();
+    }
+
+    function setModeListFilter(f) {
+      modeListFilter = f;
+      document.getElementById("modeListBtn_UPCOMING").classList.toggle("active", f === "UPCOMING");
+      document.getElementById("modeListBtn_ACTIVE").classList.toggle("active", f === "ACTIVE");
+      renderHome();
+    }
+
+    async function deleteMatchById(bmn) {
+      const res = await callApi({ action: "deleteMatch", bmn });
+      if (res.status === "success") {
+        toast("Match Google Sheet se delete ho gaya.");
+        await syncBackend(false);
+      } else toast(res.message || "Delete failed", true);
+    }
+
+    // =====================================================================
+    // CREATE MATCH & PUBLISH TO GOOGLE SHEET
+    // =====================================================================
+    function selectMatchFormat(fmt) {
+      selectedFormat = fmt;
+      ["Solo", "Duo", "Squad"].forEach(f => {
+        document.getElementById("fmtBtn_" + f).classList.toggle("active", f === fmt);
+      });
+      recalcPrizeRules();
+    }
+
+    function computeMatchStats(fee) {
+      if (currentAdmin.ruleType === "HEADSHOT_CS") {
+        const maxSlots = selectedFormat === "Solo" ? 2 : (selectedFormat === "Duo" ? 4 : 8);
+        const totalPot = fee * maxSlots;
+        const winPrize = Math.max(0, totalPot - 5);
+        return { maxSlots, prizePool: winPrize, summary: `Win: ${winPrize} Coins (Pot ${totalPot}, -5 cut)` };
+      }
+      if (currentAdmin.ruleType === "SURVIVAL_POOL") {
+        const maxSlots = selectedFormat === "Solo" ? 48 : (selectedFormat === "Duo" ? 24 : 12);
+        const pool30 = Number((fee * maxSlots * 0.7).toFixed(2));
+        return { maxSlots, prizePool: pool30, summary: `15-Player Gross Pool: ${pool30} Coins (-30% cut)` };
+      }
+      const maxSlots = selectedFormat === "Solo" ? 48 : (selectedFormat === "Duo" ? 24 : 12);
+      const perKill = Number((fee * 0.7).toFixed(2));
+      const pool30 = Number((fee * maxSlots * 0.7).toFixed(2));
+      return { maxSlots, prizePool: pool30, summary: `Per Kill: ${perKill} Coins (-30% cut, No gross pool)` };
+    }
+
+    function recalcPrizeRules() {
+      if (!currentAdmin || currentAdmin.ruleType === "FINANCE") return;
+      const fee = Number(document.getElementById("mFee").value || 10);
+      const stats = computeMatchStats(fee);
+      document.getElementById("prizeRulePreview").innerHTML = `
+        <div class="c-gold" style="font-weight:900;">${currentAdmin.modeName} (${selectedFormat}) • Slots: ${stats.maxSlots}</div>
+        <div class="c-green" style="font-size:14px;font-weight:900;margin-top:3px;">${stats.summary}</div>
+      `;
+    }
+
+    async function publishMatch(e) {
+      e.preventDefault();
+      if (!currentAdmin || currentAdmin.ruleType === "FINANCE") return;
+
+      const btn = document.getElementById("publishBtn");
+      btn.disabled = true;
+      btn.textContent = "Publishing to Sheet...";
+
+      const fee = Number(document.getElementById("mFee").value);
+      const map = document.getElementById("mMap").value;
+      const date = document.getElementById("mDate").value;
+      const time = document.getElementById("mTime").value;
+      const roomId = document.getElementById("mRoomId").value.trim();
+      const roomPass = document.getElementById("mRoomPass").value.trim();
+      const stats = computeMatchStats(fee);
+
+      const res = await callApi({
+        action: "createMatch",
+        title: `${currentAdmin.modeName} ${selectedFormat} (${map})`,
+        mode: currentAdmin.modeName,
+        format: selectedFormat,
+        map,
+        entry_fee: fee,
+        max_slots: stats.maxSlots,
+        prize_pool: stats.prizePool,
+        match_date: date,
+        match_time: time,
+        room_id: roomId,
+        room_pass: roomPass,
+        admin_slot: currentAdmin.slot,
+        admin_name: currentAdmin.name,
+        summary: stats.summary
+      });
+
+      btn.disabled = false;
+      btn.textContent = "Publish Match";
+
+      if (res.status === "success") {
+        pushNotif(`${currentAdmin.name} ne ${currentAdmin.modeName} (${selectedFormat}) match publish ki (BMN ${res.bmn}).`);
+        toast(`Match published! BMN #${res.bmn} ab Player App mein dikhega.`);
+        await syncBackend(false);
+        openTab("home");
+      } else {
+        toast(res.message || "Publish failed", true);
+      }
+    }
+
+    // =====================================================================
+    // ADMIN 1 FINANCE (LIVE UTR DEPOSIT & WITHDRAWAL)
+    // =====================================================================
+    function openFinancePage(sub) {
+      openTab("finance");
+      const isDep = sub === "deposit";
+      document.getElementById("financeDepositPage").classList.toggle("hidden", !isDep);
+      document.getElementById("financeWithdrawalPage").classList.toggle("hidden", isDep);
+      document.getElementById("subFinDepBtn").classList.toggle("active", isDep);
+      document.getElementById("subFinWdBtn").classList.toggle("active", !isDep);
+      renderFinance();
+    }
+
+    function verifyUtrMatch() {
+      const utr = document.getElementById("confirmUtrInput").value.trim();
+      const resEl = document.getElementById("utrMatchResult");
+      if (!utr) {
+        resEl.innerHTML = `<span class="c-rose">Pehle UTR number daalein.</span>`;
+        return;
+      }
+      const found = deposits.find(d => String(d.utr).trim() === utr);
+      if (found) {
+        resEl.innerHTML = `<span class="c-green">UTR Match Mila! Name: <strong>${found.user}</strong> (${found.username}) • Amount: <strong>${found.amount} BC</strong> • Status: <strong>${found.status}</strong></span>`;
+      } else {
+        resEl.innerHTML = `<span class="c-rose">Is UTR number se koi deposit request nahi mili.</span>`;
+      }
+    }
+
+    async function approveDepositReq(txId) {
+      const res = await callApi({ action: "approveDeposit", tx_id: txId });
+      if (res.status === "success") {
+        pushNotif(`Deposit Approved (${txId}) — User ke wallet mein BC credit ho gaye.`);
+        toast("Approved! Reserve wallet se cut kar user ko BC credit kar diye gaye.");
+        await syncBackend(false);
+      } else toast(res.message || "Approve failed", true);
+    }
+
+    async function rejectDepositReq(txId) {
+      const res = await callApi({ action: "rejectDeposit", tx_id: txId });
+      if (res.status === "success") {
+        pushNotif(`Deposit Rejected (${txId}).`);
+        toast("Deposit request reject kar di gayi.");
+        await syncBackend(false);
+      } else toast(res.message || "Reject failed", true);
+    }
+
+    async function processWithdrawalReq(txId, actionName) {
+      const res = await callApi({ action: actionName, tx_id: txId });
+      if (res.status === "success") {
+        pushNotif(`Withdrawal updated (${txId}).`);
+        toast("Withdrawal update ho gaya!");
+        await syncBackend(false);
+      } else toast(res.message || "Update failed", true);
+    }
+
+    function renderFinance() {
+      const depBox = document.getElementById("depositsQueueBox");
+      depBox.innerHTML = deposits.length ? deposits.slice().reverse().map(d => {
+        const stCol = d.status === "Approved" ? "c-green" : d.status === "Rejected" ? "c-rose" : "c-gold";
+        return `<div class="item-box">
+          <div class="flex between center-v">
+            <strong class="c-gold">${d.amount} BC</strong>
+            <span class="${stCol}" style="font-weight:800;">${d.status}</span>
+          </div>
+          <div class="c-muted">Name: <strong>${d.user}</strong> (${d.username}) • UTR: <strong class="c-cyan">${d.utr}</strong></div>
+          ${d.status === "Pending" ? `<div class="flex gap-8" style="margin-top:8px;">
+            <button type="button" class="btn btn-sm btn-green" onclick="approveDepositReq('${d.id}')">Approve & Send BC</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="rejectDepositReq('${d.id}')">Reject</button>
+          </div>` : ""}
+        </div>`;
+      }).join("") : `<div class="c-muted">Koi deposit history nahi hai.</div>`;
+
+      const wdBox = document.getElementById("withdrawalsQueueBox");
+      wdBox.innerHTML = withdrawals.length ? withdrawals.slice().reverse().map(w => {
+        const stCol = w.status === "Paid" ? "c-green" : w.status === "Rejected" ? "c-rose" : "c-gold";
+        return `<div class="item-box">
+          <div class="flex between center-v">
+            <strong class="c-cyan">${w.amount} BC</strong>
+            <span class="${stCol}" style="font-weight:800;">${w.status}</span>
+          </div>
+          <div class="c-muted">Name: <strong>${w.user}</strong> • Username: <strong>${w.username}</strong> • UPI: <strong>${w.upi}</strong></div>
+          ${w.status === "Pending" ? `<div class="flex gap-8" style="margin-top:8px;">
+            <button type="button" class="btn btn-sm btn-green" onclick="processWithdrawalReq('${w.id}','approveWithdraw')">Mark Paid</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="processWithdrawalReq('${w.id}','rejectWithdraw')">Reject</button>
+          </div>` : ""}
+        </div>`;
+      }).join("") : `<div class="c-muted">Koi withdrawal history nahi hai.</div>`;
+    }
+
+    // =====================================================================
+    // PROFILE & NOTIFICATIONS
+    // =====================================================================
+    function renderProfile() {
+      if (!currentAdmin) return;
+      document.getElementById("profPicImg").src = currentAdmin.photo || defaultAvatar();
+      document.getElementById("profNameHeading").textContent = currentAdmin.name;
+      document.getElementById("profEmailText").textContent = "Email: " + currentAdmin.email;
+      document.getElementById("profMobileText").textContent = "Mobile: " + currentAdmin.mobile;
+      document.getElementById("profBdayText").textContent = "Birthday: " + (currentAdmin.bday || "-");
+
+      document.getElementById("editProfName").value = currentAdmin.name;
+      document.getElementById("editProfEmail").value = currentAdmin.email;
+      document.getElementById("editProfMobile").value = currentAdmin.mobile;
+      document.getElementById("editProfBday").value = currentAdmin.bday || "";
+    }
+
+    function updateProfilePic(e) {
+      const file = e.target.files[0];
+      if (!file || !currentAdmin) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        currentAdmin.photo = reader.result;
+        localStorage.setItem("ba_v17_dp_" + currentAdmin.slot, reader.result);
+        renderProfile();
+        toast("Profile picture update ho gayi!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProfileInfo(e) {
+      e.preventDefault();
+      if (!currentAdmin) return;
+      currentAdmin.name = document.getElementById("editProfName").value.trim();
+      currentAdmin.email = document.getElementById("editProfEmail").value.trim();
+      currentAdmin.mobile = document.getElementById("editProfMobile").value.trim();
+      currentAdmin.bday = document.getElementById("editProfBday").value;
+
+      localStorage.setItem("ba_v17_prof_" + currentAdmin.slot, JSON.stringify({
+        name: currentAdmin.name,
+        email: currentAdmin.email,
+        mobile: currentAdmin.mobile,
+        bday: currentAdmin.bday
+      }));
+
+      renderHome();
+      renderProfile();
+      toast("Profile save ho gayi!");
+    }
+
+    function renderNotificationsPage() {
+      const box = document.getElementById("fullNotifsList");
+      box.innerHTML = notifications.length ? notifications.map(n => `
+        <div class="item-box">
+          <div style="font-weight:700;">${n.text}</div>
+          <div class="c-muted">${n.time}</div>
+        </div>
+      `).join("") : `<div class="c-muted">Koi notification nahi hai.</div>`;
+    }
+
+    function clearNotifications() {
+      notifications = [];
+      localStorage.setItem("ba_v17_notifs", "[]");
+      renderNotifBadge();
+      renderNotificationsPage();
+      toast("Notifications clear ho gayin.");
+    }
+
+    document.getElementById("mDate").value = new Date().toISOString().slice(0, 10);
+    onQuickAdminChange();
+  </script>
+</body>
+</html>
